@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPIM - เข้าสู่ระบบ/สมัครสมาชิก</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="apple-touch-icon" href="logo.png"> <meta name="theme-color" content="#084cc5">
+    <!-- โหลด FontAwesome สำหรับไอคอน -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- โหลดฟอนต์ Prompt -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <script>
+        // เช็คบัตรผ่านทันที ถ้ามีให้ดีดออกไปหน้า map เลย
+        if (localStorage.getItem('userId')) {
+            window.location.replace('map');
+        }
+    </script>
+    <style>
+        /* ================= CSS พื้นฐาน ================= */
+        * { box-sizing: border-box; font-family: 'Prompt', sans-serif; }
+        body {
+            background-color: #F0F2F5; margin: 0; padding: 20px;
+            display: flex; justify-content: center; align-items: flex-start; min-height: 100vh;
+        }
+
+        .app-container {
+            background: #FFFFFF; width: 100%; max-width: 900px;
+            border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            overflow: hidden; margin-top: 20px;
+        }
+
+        /* ================= ส่วนหัว Header โค้งๆ ================= */
+        .header-banner {
+            background-color: #1A7BF2; color: white;
+            padding: 40px 30px 80px 30px; position: relative; overflow: hidden;
+        }
+        .header-banner::after {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%; background-color: #0D3E83;
+            clip-path: ellipse(120% 100% at 0% 0%); z-index: 1;
+        }
+        .header-banner h1, .header-banner p { position: relative; z-index: 2; margin: 0; }
+        .header-banner p { margin-top: 10px; font-size: 0.9rem; opacity: 0.9; }
+
+        /* ================= ฟอร์ม & Tabs ================= */
+        .form-section { padding: 20px 30px 40px 30px; background: #FFFFFF; }
+        
+        .tabs {
+            display: flex; background: #F8F9FA; border-radius: 30px;
+            padding: 5px; margin-bottom: 30px; border: 1px solid #EAEAEA;
+        }
+        .tab-btn {
+            flex: 1; padding: 12px; border: none; background: transparent;
+            border-radius: 25px; font-size: 16px; font-weight: 600;
+            color: #555; cursor: pointer; transition: all 0.3s ease;
+        }
+        .tab-btn.active { background: #144996; color: white; box-shadow: 0 4px 10px rgba(20, 73, 150, 0.3); }
+
+        .row { display: flex; gap: 15px; }
+        .row .input-group { flex: 1; }
+
+        .input-group { position: relative; margin-bottom: 18px; }
+        .input-group i.icon-left {
+            position: absolute; left: 15px; top: 25px; transform: translateY(-50%);
+            color: #888; font-size: 18px; transition: color 0.3s;
+        }
+        .input-group input, .input-group select {
+            width: 100%; padding: 14px 14px 14px 45px; border: 1px solid #DCDFE6;
+            border-radius: 10px; font-size: 15px; color: #333; outline: none; transition: all 0.3s;
+        }
+        .input-group input:focus, .input-group select:focus { border-color: #1A7BF2; }
+        
+        .toggle-password {
+            position: absolute; right: 15px; top: 25px; transform: translateY(-50%);
+            color: #888; cursor: pointer; font-size: 18px;
+        }
+
+        .checkbox-group { display: flex; align-items: center; margin-bottom: 25px; font-size: 14px; color: #555; }
+        .checkbox-group input { margin-right: 10px; width: 16px; height: 16px; accent-color: #144996; }
+
+        .btn-submit {
+            width: 100%; padding: 15px; background-color: #144996; color: white;
+            border: none; border-radius: 10px; font-size: 16px; font-weight: 600;
+            cursor: pointer; transition: background-color 0.3s;
+        }
+        .btn-submit:hover { background-color: #0F3875; }
+
+        /* ================= CSS Error State (Validation กรอบแดง) ================= */
+        .error-message {
+            color: #D8000C; background-color: #FFD2D2; padding: 10px; border-radius: 8px;
+            margin-bottom: 15px; text-align: center; display: none; font-size: 14px;
+        }
+        
+        .helper-text {
+            color: #D32F2F; font-size: 12px; margin-top: 5px; margin-left: 5px;
+            display: none; text-align: left;
+        }
+        .input-group.has-error input, .input-group.has-error select { border-color: #D32F2F; }
+        .input-group.has-error input::placeholder { color: #D32F2F; opacity: 0.7; }
+        .input-group.has-error i.icon-left, .input-group.has-error i.toggle-password { color: #D32F2F; }
+        .input-group.has-error .helper-text { display: block; }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .header-banner { padding: 30px 20px 40px 20px; }
+            .header-banner h1 { font-size: 26px; }
+            .form-section { padding: 20px; }
+            .row { flex-direction: column; gap: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="header-banner">
+            <h1 id="header-title">เข้าสู่ระบบ</h1>
+            <p id="header-subtitle">ยินดีต้อนรับเข้าสู่แอปพลิเคชันมาร์คจุดเพื่อระบุขอบเขตของโรคระบาด! กรุณากรอกรายละเอียดของคุณเพื่อดำเนินการต่อ.</p>
+        </div>
+
+        <div class="form-section">
+            <div class="tabs">
+                <button class="tab-btn active" id="btn-login" onclick="switchTab('login')">เข้าสู่ระบบ</button>
+                <button class="tab-btn" id="btn-register" onclick="switchTab('register')">สมัครสมาชิก</button>
+            </div>
+
+            <div class="error-message" id="errorMsg">เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง</div>
+
+            <!-- ================= ฟอร์ม Login ================= -->
+            <form id="form-login" novalidate>
+                <div class="input-group">
+                    <i class="fa-regular fa-user icon-left"></i>
+                    <input type="text" id="login_username" placeholder="ชื่อผู้ใช้">
+                    <div class="helper-text">กรุณากรอกชื่อผู้ใช้</div>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock icon-left"></i>
+                    <input type="password" id="login_password" placeholder="รหัสผ่าน">
+                    <i class="fa-regular fa-eye-slash toggle-password" onclick="toggleVisibility('login_password', this)"></i>
+                    <div class="helper-text">กรุณากรอกรหัสผ่าน</div>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="remember_me">
+                    <label for="remember_me">จดจำฉัน</label>
+                </div>
+                <button type="submit" class="btn-submit">เข้าสู่ระบบ</button>
+            </form>
+
+            <!-- ================= ฟอร์มสมัครสมาชิก (Register) ================= -->
+            <form id="form-register" style="display: none;" novalidate>
+                <div class="row">
+                    <div class="input-group">
+                        <i class="fa-regular fa-user icon-left"></i>
+                        <input type="text" id="reg_firstname" placeholder="ชื่อ">
+                        <div class="helper-text">กรุณากรอกชื่อ</div>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-regular fa-user icon-left"></i>
+                        <input type="text" id="reg_lastname" placeholder="นามสกุล">
+                        <div class="helper-text">กรุณากรอกนามสกุล</div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <i class="fa-regular fa-envelope icon-left"></i>
+                    <input type="email" id="reg_email" placeholder="อีเมล" oninput="this.value = this.value.replace(/[^a-zA-Z0-9@._-]/g, '')">
+                    <div class="helper-text">กรุณากรอกอีเมลที่ถูกต้อง</div>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-phone icon-left"></i>
+                    <input type="tel" id="reg_phone" placeholder="เบอร์โทรศัพท์" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                    <div class="helper-text">กรุณากรอกเบอร์โทรศัพท์</div>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-id-badge icon-left"></i>
+                    <select id="reg_role">
+                        <option value="" disabled selected>บทบาท</option>
+                        <option value="อสม.">อสม. (ผู้ใช้งานทั่วไป)</option>
+                        <option value="เจ้าหน้าที่รพสต.">เจ้าหน้าที่ รพ.สต.</option>
+                    </select>
+                    <div class="helper-text">กรุณาเลือกบทบาท</div>
+                </div>
+
+                <!-- 🟢 ส่วนที่เติมกลับเข้ามา: ช่องรหัสยืนยัน 🟢 -->
+                <div class="input-group">
+                    <i class="fa-solid fa-shield-halved icon-left"></i>
+                    <input type="text" id="reg_verify" placeholder="รหัสยืนยัน">
+                    <div class="helper-text">กรุณากรอกรหัสยืนยัน</div>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-at icon-left"></i>
+                    <input type="text" id="reg_username" placeholder="ชื่อผู้ใช้" oninput="this.value = this.value.replace(/[^a-zA-Z0-9_.]/g, '')">
+                    <div class="helper-text">กรุณากรอกชื่อผู้ใช้</div>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock icon-left"></i>
+                    <input type="password" id="reg_password" placeholder="รหัสผ่าน">
+                    <i class="fa-regular fa-eye-slash toggle-password" onclick="toggleVisibility('reg_password', this)"></i>
+                    <div class="helper-text">กรุณากรอกรหัสผ่าน</div>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock icon-left"></i>
+                    <input type="password" id="reg_confirm_password" placeholder="ยืนยันรหัสผ่าน">
+                    <i class="fa-regular fa-eye-slash toggle-password" onclick="toggleVisibility('reg_confirm_password', this)"></i>
+                    <div class="helper-text">กรุณายืนยันรหัสผ่าน</div>
+                </div>
+                <button type="submit" class="btn-submit">สมัครสมาชิก</button>
+            </form>
+    </div>
+
+    <!-- เรียกใช้ไฟล์ JavaScript แยก -->
+    <script src="config.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

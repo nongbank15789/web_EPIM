@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ผู้ป่วยที่หายแล้ว</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://npmcdn.com/flatpickr/dist/l10n/th.js"></script>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="apple-touch-icon" href="logo.png"> <meta name="theme-color" content="#084cc5">
+    <script src="config.js"></script>
+    <script src="auth-guard.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            padding-top: 80px;
+            margin: 0;
+            background-color: #f0f2f5; 
+            color: #333;
+            font-family: 'Prompt', sans-serif; 
+        }
+
+        i, .fa-solid, .fa-regular {
+            font-family: "Font Awesome 6 Free" !important;
+        }
+
+        .appbar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            margin-bottom: 20px;
+            position: fixed; 
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .title {
+            color: #0E47A1;
+            font-size: 30px; 
+            font-weight: 700;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 16px;
+            border: none;
+            background: transparent;
+            font-size: 22px;
+            color: #0E47A1;
+            cursor: pointer;
+        }
+
+        .search-box {
+            margin: 10px auto 20px;
+            width: calc(100% - 32px);
+            max-width: 500px;
+            height: 52px;
+            background: white;
+            border-radius: 999px;
+            border: 1.5px solid rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        .search-box button {
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 18px;
+            color: gray;
+        }
+
+        #historyContainer {
+            padding: 0 16px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 500px;
+            background: #EAF7FB;
+            border: 1.5px solid #2E7D32;
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .name-group {
+            flex: 1;
+        }
+
+        .name-text {
+            color: #0D47A1;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .icon-group {
+            display: flex;
+            gap: 6px;
+        }
+
+        .icon-group button {
+            border: none;
+            background: transparent;
+            color: #0D47A1;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .divider {
+            height: 1px;
+            background: #2E7D32;
+            margin: 10px 0 14px;
+        }
+
+        .row-2 {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            flex-wrap: nowrap;
+        }
+
+        .row-2 .info-group {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .info-group {
+            margin-bottom: 10px;
+        }
+
+        .label {
+            font-size: 16px;
+            font-weight: bold;
+            color: #084cc5;
+            margin-bottom: 4px;
+        }
+
+        .value {
+            font-size: 16px;
+            color: #222;
+            word-break: break-word;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 2px;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        .status-green {
+            background: #E8F5E9;
+            color: #2E7D32;
+            border: 1px solid #2E7D32;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 650px;
+            margin: auto;
+            border-radius: 20px;
+            padding: 24px;
+            margin-top: 40px; 
+            margin-bottom: 40px;
+        }
+
+        .modal-title {
+            text-align: center;
+            color: #0E47A1;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .form-row .input-group {
+            flex: 1;
+        }
+
+        .input-group {
+            margin-bottom: 14px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 2px;
+            color: #555;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .required {
+            color: #d32f2f;
+        }
+
+        .input-group input,
+        .input-group textarea,
+        .input-group select {
+            width: 100%;
+            border: none;
+            border-bottom: 1.5px solid #CFD8DC;
+            background: transparent; 
+            border-radius: 0;
+            padding: 12px 0; 
+            font-size: 16px;
+            font-family: 'Prompt', sans-serif;
+            outline: none;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus,
+        .input-group select:focus {
+            border-bottom-color: #0E47A1;
+            border-bottom-width: 2px;
+            padding-bottom: 11.5px;
+        }
+
+        .input-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+        .row .input-group {
+            flex: 1;
+            width: 100%;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        .actions button {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: 'Prompt', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: 0.2s;
+        }
+        /* ================= ปุ่มปิดหน้าต่าง (สำหรับโหมดอ่านอย่างเดียว) ================= */
+        .close-only-btn {
+            background: linear-gradient(135deg, #1565C0, #0E47A1); /* ไล่สีน้ำเงินสวยๆ */
+            color: white !important;
+            border: none !important;
+            padding: 14px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(14, 71, 161, 0.25);
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px; /* เผื่อใส่ไอคอน */
+        }
+
+        .close-only-btn:hover {
+            transform: translateY(-2px); /* ลอยขึ้นนิดๆ ตอนเอาเมาส์ชี้ */
+            box-shadow: 0 6px 16px rgba(14, 71, 161, 0.35);
+        }
+
+        .close-only-btn:active {
+            transform: scale(0.96); /* ยุบตัวตอนกด */
+            box-shadow: 0 2px 8px rgba(14, 71, 161, 0.2);
+        }
+        .cancel-btn {
+            background: #f5f5f5;
+            color: #555;
+            border: 1px solid #ddd;
+        }
+        .delete-btn {
+            background: white;
+            color: #d32f2f;
+            border: 1px solid #d32f2f;
+        }
+        .save-btn {
+            background: #0E47A1;
+            color: white;
+            box-shadow: 0 4px 8px rgba(14, 71, 161, 0.2);
+        }
+        .actions button:active {
+            transform: scale(0.95);
+        }
+
+        .error-text {
+            color: #d32f2f;
+            font-size: 13px;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .input-group.has-error input,
+        .input-group.has-error select,
+        .input-group.has-error textarea {
+            border-bottom: 2px solid #d32f2f !important;
+            background-color: transparent !important; 
+        }
+
+        .input-group.has-error .error-text {
+            display: block;
+        }
+
+        .input-with-icon {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .input-with-icon input {
+            width: 100%;
+            padding-right: 40px; 
+        }
+        .input-with-icon i {
+            position: absolute;
+            right: 10px;
+            color: #0E47A1;
+            font-size: 18px;
+            pointer-events: none; 
+        }
+        .input-with-icon .icon-btn {
+            pointer-events: auto; 
+            cursor: pointer; 
+            color: #0E47A1; 
+        }
+        .input-with-icon .icon-btn:active {
+            transform: scale(0.9); 
+        }
+
+        .swal2-container {
+            z-index: 99999 !important;
+        }
+
+        /* Popup เลือกโรค */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+            z-index: 3000; justify-content: center; align-items: center;
+        }
+        .modal-search-box {
+            position: relative; margin-bottom: 15px;
+        }
+        .modal-search-box input {
+            width: 100%; padding: 12px 12px 12px 40px; border: 1px solid #ccc;
+            border-radius: 8px; font-size: 16px; font-family: 'Prompt', sans-serif;
+        }
+        .modal-search-box i {
+            position: absolute; left: 14px; top: 14px; color: #888; font-size: 18px;
+        }
+        .modal-list {
+            max-height: 300px; overflow-y: auto; border: 1px solid #eee; border-radius: 8px;
+        }
+        .disease-list-item {
+            padding: 12px 15px; border-bottom: 1px solid #eee; cursor: pointer; transition: background 0.2s;
+        }
+        .disease-list-item:hover { background: #f5f5f5; color: #0E47A1; font-weight: bold; }
+        .disease-list-item:last-child { border-bottom: none; }
+        
+        .modal-actions {
+            margin-top: 20px;
+            display: flex;
+        }
+        .btn-cancel {
+            background-color: #f5f5f5; color: #d32f2f; border: none; padding: 12px;
+            border-radius: 10px; font-size: 16px; font-family: 'Prompt', sans-serif;
+            font-weight: 600; cursor: pointer; width: 100%; transition: background 0.2s;
+        }
+        .btn-cancel:hover { background-color: #e0e0e0; }
+        .btn-cancel:active { transform: scale(0.98); }
+        /* ปุ่มพิมพ์รายงานแบบปกติ */
+        /* 🟢 สไตล์ใหม่: ดึงปุ่มขึ้นไปไว้บน Appbar มุมขวา */
+        .appbar .print-btn {
+            position: absolute;
+            right: 16px; 
+            background-color: #0D47A1;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: 'Prompt', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+            z-index: 1001; /* ให้อยู่เหนือเงา Appbar */
+        }
+
+        .appbar .print-btn:hover {
+            background-color: #1565C0;
+            transform: scale(1.05);
+        }
+
+        .appbar .print-btn:active {
+            transform: scale(0.95);
+        }
+        @media(max-width:600px) {
+            /* 1. ย่อขนาดหัวข้อ และถ้ายาวเกินไปให้ขึ้น ... */
+            .title {
+                font-size: 18px; 
+                max-width: 55%; /* บังคับไม่ให้กว้างไปทับปุ่มซ้าย-ขวา */
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            /* 2. 🟢 จัดการปุ่มพิมพ์รายงานให้เหลือแค่ไอคอน */
+            .appbar .print-btn {
+                padding: 8px 12px;
+                font-size: 0; /* ซ่อนตัวหนังสือ "พิมพ์รายงาน" */
+                gap: 0;
+            }
+
+            .appbar .print-btn i {
+                font-size: 16px; /* บังคับให้ไอคอนยังแสดงขนาดเท่าเดิม */
+            }
+        }
+        /* ซ่อนปุ่มตอนสั่งพิมพ์ออกมาเป็นกระดาษ (มีอยู่แล้วแต่เช็คให้ชัวร์ครับ) */
+        @media print {
+            .print-btn {
+                display: none !important;
+            }
+        }
+        /* 🟢 CSS สำหรับกล่อง Popup สถานที่ */
+        #locationModalOverlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+            z-index: 3000; justify-content: center; align-items: center;
+        }
+        #locationModalOverlay .modal-content {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 20px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            display: flex; flex-direction: column; max-height: 80vh;
+        }
+        #locationModalOverlay .modal-search-box {
+            background-color: #f0f2f5; border-radius: 8px; padding: 12px; margin: 15px 0;
+            display: flex; align-items: center; border: 1px solid #e4e6eb; position: relative;
+        }
+        #locationModalOverlay .modal-search-box input {
+            border: none; background: transparent; width: 100%; margin-left: 30px;
+            outline: none; color: #333; font-size: 16px;
+        }
+        #locationModalOverlay .modal-search-box i {
+            position: absolute; left: 14px; color: #888;
+        }
+        #locationListContainer { overflow-y: auto; flex-grow: 1; margin-bottom: 15px; }
+        /* 🟢 CSS สำหรับปุ่มปฏิทินแบบใหม่ (Pill Input) ในหน้า Filter */
+        .pill-input {
+            width: 100%; height: 48px; background: #f5f7fa; border-radius: 24px;
+            display: flex; align-items: center; padding: 0 18px; cursor: pointer;
+            border: 1px solid #e0e0e0; font-size: 14px; color: #444; margin-top: 8px;
+            transition: all 0.2s ease-in-out;
+        }
+        .pill-input.selected { 
+            background-color: #0E47A1 !important; color: white !important; border-color: #0E47A1; 
+        }
+        .pill-input .status-icon { 
+            margin-right: 10px; font-size: 20px; color: #0E47A1; 
+        }
+        .pill-input.selected .status-icon { color: white; }
+        .clear-link { 
+            background: none; border: none; color: #d32f2f; cursor: pointer; 
+            font-size: 13px; font-family: 'Prompt', sans-serif; text-decoration: underline;
+        }
+        .filter-header-row { 
+            display: flex; justify-content: space-between; align-items: center; 
+        }
+        /* 🟢 CSS สำหรับปุ่มเลือกแบบ Pill (หน้า Filter) */
+        /* 🟢 CSS สำหรับตกแต่ง Dropdown List ให้สวยงาม */
+        /* 🟢 CSS สำหรับปุ่มกด (Pills) รูปแบบสวยงามจัดเรียงแนวนอน */
+        .pill-group {
+            display: flex;
+            flex-wrap: wrap; /* ให้มันไหลขึ้นบรรทัดใหม่เองถ้าที่กระดาษไม่พอ (ไม่เป็นแนวตั้งยาวๆ) */
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .pill {
+            background-color: #ffffff;
+            border: 1.5px solid #BBDEFB;
+            color: #0D47A1;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-family: 'Prompt', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .pill:hover {
+            background-color: #EAF7FB;
+            transform: translateY(-2px); /* ลอยขึ้นนิดนึงตอนชี้เมาส์ */
+        }
+        .pill.active {
+            background-color: #0D47A1;
+            color: #ffffff;
+            border-color: #0D47A1;
+            box-shadow: 0 4px 8px rgba(13, 71, 161, 0.2);
+        }
+        .pill-check-icon {
+            display: none;
+            margin-right: 6px;
+            font-size: 16px;
+        }
+        .pill.active .pill-check-icon {
+            display: inline-block;
+        }
+        .swal2-container-high-zindex {
+            z-index: 99999 !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="appbar">
+        <button class="back-btn" onclick="history.back()">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+        <div class="title">ผู้ป่วยที่หายแล้ว</div>
+
+        <button class="print-btn" onclick="window.printReport()">
+            <i class="fa-solid fa-print"></i> พิมพ์รายงาน
+        </button>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ค้นหา ชื่อ, โรค, วันที่, ที่อยู่..." onkeyup="applyFilters()">
+        <button onclick="applyFilters()" style="padding-right: 10px;">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <!-- 🟢 ปุ่มเปิด Filter (กั้นด้วยเส้นตรงกลาง) -->
+        <button onclick="openFilterModal()" style="border-left: 1.5px solid #eee; padding-left: 15px; color: #084cc5;">
+            <i class="fa-solid fa-filter"></i>
+        </button>
+    </div>
+    <div id="resultCount" style="text-align: center; margin-top: -10px; margin-bottom: 20px; font-size: 15px; color: #0E47A1; font-weight: 600; display: none;"></div>
+    <div id="historyContainer"></div>
+
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-title">แก้ไขข้อมูลผู้ป่วย</div>
+            <input type="hidden" id="editId">
+
+            <div class="row">
+                <div class="input-group">
+                    <label>ชื่อ <span class="required">*</span></label>
+                    <input type="text" id="editName" placeholder="เช่น สมชาย">
+                </div>
+                <div class="input-group">
+                    <label>นามสกุล</label>
+                    <input type="text" id="editSurname" placeholder="เช่น ใจดี">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>ชื่อโรค <span class="required">*</span></label>
+                <div class="input-with-icon">
+                    <input type="text" id="editDisease" placeholder="กรุณาใส่ชื่อโรค" required>
+                    <i class="fa-solid fa-list-ul icon-btn" onclick="openDiseasePicker()"></i>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>วันรับเชื้อ <span class="required">*</span></label>
+                <div class="input-with-icon">
+                    <input type="text" id="editInfectionDate" class="datepicker" placeholder="เลือกวันที่...">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>วันเริ่มป่วย <span class="required">*</span></label>
+                <div class="input-with-icon">
+                    <input type="text" id="editSickDate" class="datepicker" placeholder="เลือกวันที่...">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>วันสิ้นสุดการควบคุมโรค <span class="required">*</span></label>
+                <div class="input-with-icon">
+                    <input type="text" id="editRecoveryDate" class="datepicker" placeholder="เลือกวันที่...">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>เบอร์โทรศัพท์ <span class="required">*</span></label>
+                <input type="tel" id="editPhone" maxlength="10" placeholder="08xxxxxxxx">
+            </div>
+
+            <div class="input-group">
+                <label>ระดับความอันตราย</label>
+                <select id="editDangerLevel">
+                    <option value="ระยะแรก">ระยะแรก</option>
+                    <option value="ระยะที่สอง">ระยะที่สอง</option>
+                    <option value="เสียชีวิต">เสียชีวิต</option>
+                </select>
+            </div>
+
+            <h3 style="color:#0E47A1; margin: 24px 0 16px; border-bottom: 2px solid #eee; padding-bottom: 8px;">ที่อยู่ปัจจุบัน</h3>
+
+            <input type="hidden" id="editLatitude">
+            <input type="hidden" id="editLongitude">
+
+            <div class="row">
+                <div class="input-group"><label>บ้านเลขที่ <span class="required">*</span></label><input type="text" id="editHouseNo" placeholder="123/45"></div>
+                <div class="input-group"><label>หมู่ <span class="required">*</span></label><input type="number" id="editMoo" placeholder="1"></div>
+            </div>
+            <div class="input-group"><label>หมู่บ้าน/อาคาร</label><input type="text" id="editVillage" placeholder="เช่น หมู่บ้านสุขสันต์"></div>
+            <div class="row">
+                <div class="input-group"><label>ซอย</label><input type="text" id="editSoi" placeholder="เช่น ซอย 2"></div>
+                <div class="input-group"><label>ถนน</label><input type="text" id="editRoad" placeholder="เช่น พหลโยธิน"></div>
+            </div>
+            <div class="row">
+                <div class="input-group">
+                    <label>จังหวัด <span class="required">*</span></label>
+                    <input type="text" id="editProvince" placeholder="เลือกจังหวัด" readonly onclick="openLocationPicker('province')">
+                </div>
+                <div class="input-group">
+                    <label>อำเภอ/เขต <span class="required">*</span></label>
+                    <input type="text" id="editDistrict" placeholder="เลือกอำเภอ/เขต" readonly onclick="openLocationPicker('district')">
+                </div>
+            </div>
+            <div class="row">
+                <div class="input-group">
+                    <label>ตำบล/แขวง <span class="required">*</span></label>
+                    <input type="text" id="editSubdistrict" placeholder="เลือกตำบล/แขวง" readonly onclick="openLocationPicker('subdistrict')">
+                </div>
+                <div class="input-group">
+                    <label>รหัสไปรษณีย์ <span class="required">*</span></label>
+                    <input type="number" id="editPostcode" placeholder="กรอกตัวเลข 5 หลัก">
+                </div>
+            </div>
+            <div class="input-group"><label>จุดสังเกต</label><input type="text" id="editLandmark" placeholder="เช่น ใกล้โรงเรียน..."></div>
+
+            <h3 style="color:#0E47A1; margin: 24px 0 16px; border-bottom: 2px solid #eee; padding-bottom: 8px;">ข้อมูลเพิ่มเติม</h3>
+
+            <div class="input-group">
+                <label>ขอบเขตแพร่เชื้อของโรค (เมตร)</label>
+                <input type="number" id="editDangerRange" placeholder="0.0">
+            </div>
+
+            <div class="input-group">
+                <label>คำอธิบาย เช่น รายละเอียดโรค อาการที่เป็น</label>
+                <textarea id="editDescription" placeholder="พิมพ์คำอธิบายที่นี่..."></textarea>
+            </div>
+
+            <div class="actions">
+                <button class="cancel-btn" onclick="closeModal()">ยกเลิก</button>
+                <button class="delete-btn" onclick="deleteRecord()">ลบ</button>
+                <button class="save-btn" onclick="saveRecord()">บันทึก</button>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="diseaseModalOverlay" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h3 class="modal-title">เลือก ชื่อโรค</h3>
+            
+            <div class="modal-search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="diseaseSearchInput" placeholder="พิมพ์เพื่อค้นหา...">
+            </div>
+
+            <div id="diseaseListContainer" class="modal-list"></div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" onclick="closeDiseasePicker()">ยกเลิก</button>
+            </div>
+        </div>
+    </div>
+    <!-- Popup สำหรับสถานที่ -->
+    <div id="locationModalOverlay" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h3 id="locationModalTitle" class="modal-title" style="margin-bottom: 5px;">เลือกข้อมูล</h3>
+            
+            <div class="modal-search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="locationSearchInput" placeholder="พิมพ์เพื่อค้นหา...">
+            </div>
+
+            <div id="locationListContainer" class="modal-list"></div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" onclick="closeLocationPicker()">ปิดหน้าต่าง</button>
+            </div>
+        </div>
+    </div>
+    <!-- 🟢 Popup ตัวกรอง (Filter Modal) -->
+    <div class="modal" id="filterModal">
+        <div class="modal-content" style="max-width: 450px;">
+            
+            <!-- 🟢 เพิ่ม Header ของ Modal: มีหัวข้อฝั่งซ้าย และปุ่มล้างค่าฝั่งขวาบน -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid #f0f2f5; padding-bottom: 15px;">
+                <h3 class="modal-title" style="margin: 0; font-size: 24px; color: #0E47A1; text-align: left;">ตัวกรองข้อมูล</h3>
+                <button type="button" onclick="clearFilters()" style="background: none; border: none; color: #d32f2f; font-family: 'Prompt', sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: underline;">
+                    ล้างค่า
+                </button>
+            </div>
+
+            <div class="input-group">
+                <label style="color:#0E47A1; font-weight:bold;"><i class="fa-solid fa-virus"></i> โรคที่ติด</label>
+                <div class="pill-group" id="filterDiseaseGroup">
+                    <!-- ปุ่มจะถูกสร้างผ่าน JavaScript -->
+                </div>
+            </div>
+
+            <!-- 🟢 เลือกระดับความอันตราย -->
+            <!-- 🟢 เลือกระดับความอันตราย -->
+            <div class="input-group">
+                <label style="color:#0E47A1; font-weight:bold;"><i class="fa-solid fa-warning"></i> ระดับความอันตราย</label>
+                <div class="pill-group" id="filterDangerGroup">
+                    <button class="pill" onclick="setDangerFilter('ระยะแรก')" data-val="ระยะแรก">
+                        <i class="fa-solid fa-circle-check pill-check-icon"></i> ระยะแรก
+                    </button>
+                    <button class="pill" onclick="setDangerFilter('ระยะที่สอง')" data-val="ระยะที่สอง">
+                        <i class="fa-solid fa-circle-check pill-check-icon"></i> ระยะที่สอง
+                    </button>
+                    <button class="pill" onclick="setDangerFilter('เสียชีวิต')" data-val="เสียชีวิต">
+                        <i class="fa-solid fa-circle-check pill-check-icon"></i> เสียชีวิต
+                    </button>
+                    <!-- 🟢 ย้ายปุ่ม "ทั้งหมด" มาไว้เป็นปุ่มสุดท้าย -->
+                    <button class="pill active" onclick="setDangerFilter('')" data-val="">
+                        <i class="fa-solid fa-circle-check pill-check-icon"></i> ทั้งหมด
+                    </button>
+                </div>
+            </div>
+
+            <!-- 🟢 ส่วนที่ 1: ติดเชื้อภายใน -->
+            <div class="input-group">
+                <div class="filter-header-row">
+                    <label style="margin:0; color:#0E47A1; font-weight:bold;"><i class="fa-solid fa-virus"></i> ติดเชื้อภายใน</label>
+                    <button class="clear-link" onclick="clearDatePicker('infection')">ล้างช่วง</button>
+                </div>
+                <div class="pill-input" id="infUiBtn">
+                    <i class="fa-regular fa-calendar status-icon"></i>
+                    <span id="infUiText">เลือกช่วงวันที่</span>
+                </div>
+                <input type="text" id="infectionPicker" style="display:none;">
+            </div>
+
+            <!-- 🟢 ส่วนที่ 2: หายจากโรคภายใน -->
+            <div class="input-group">
+                <div class="filter-header-row">
+                    <label style="margin:0; color:#0E47A1; font-weight:bold;"><i class="fa-solid fa-heart-pulse"></i> สิ้นสุดการควบคุมโรคภายใน</label>
+                    <button class="clear-link" onclick="clearDatePicker('recovery')">ล้างช่วง</button>
+                </div>
+                <div class="pill-input" id="recUiBtn">
+                    <i class="fa-regular fa-calendar status-icon"></i>
+                    <span id="recUiText">เลือกช่วงวันที่</span>
+                </div>
+                <input type="text" id="recoveryPicker" style="display:none;">
+            </div>
+
+            <div class="actions">
+                <button class="cancel-btn" onclick="closeFilterModal()">ปิด</button>
+                <button class="save-btn" onclick="applyFilters(); closeFilterModal();">ยืนยัน</button>
+            </div>
+        </div>
+    </div>
+    <script src="recovered_history.js"></script>
+
+</body>
+</html>

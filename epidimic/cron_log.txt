@@ -1,0 +1,8 @@
+[2026-05-20 11:31:23] SUCCESS: ย้ายข้อมูลสำเร็จ
+[2026-05-20 11:33:41] SUCCESS: ย้ายข้อมูลสำเร็จ
+[2026-05-20 11:40:29] ERROR: SQLSTATE[42000]: Syntax error or access violation: 1064 You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'FROM patient 
+                WHERE pat_recovery_date < CURDATE() 
+        ...' at line 2
+[2026-05-20 11:42:27] SUCCESS: ย้าย 0 แถว
+[2026-05-20 12:04:35] SUCCESS: ปรับปรุงข้อมูลสองทางเรียบร้อย
+[2026-05-20 12:10:43] SUCCESS: ปรับปรุงข้อมูลสองทางเรียบร้อย

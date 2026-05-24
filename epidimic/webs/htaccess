@@ -1,0 +1,14 @@
+RewriteEngine On
+
+# ปิดการเข้าถึงโฟลเดอร์ตรงๆ (เพื่อความปลอดภัย)
+Options -Indexes
+
+# ซ่อนนามสกุล .html
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.*)$ $1.html [L]
+
+# (แถม) ถ้าอยากซ่อนนามสกุล .php ด้วย ให้เอา # ด้านล่างออกครับ
+# RewriteCond %{REQUEST_FILENAME} !-d
+# RewriteCond %{REQUEST_FILENAME}.php -f
+# RewriteRule ^(.*)$ $1.php [L]

@@ -1,0 +1,232 @@
+[16-May-2026 16:29:39 UTC] PHP Warning:  Undefined variable $pdo in /home/zteypszw/public_html/epidemic/save_patient.php on line 77
+[16-May-2026 16:29:39 UTC] PHP Warning:  Undefined variable $pdo in /home/zteypszw/public_html/epidemic/save_patient.php on line 112
+[16-May-2026 16:29:39 UTC] PHP Fatal error:  Uncaught Error: Call to a member function rollBack() on null in /home/zteypszw/public_html/epidemic/save_patient.php:112
+Stack trace:
+#0 {main}
+  thrown in /home/zteypszw/public_html/epidemic/save_patient.php on line 112
+[16-May-2026 16:30:20 UTC] PHP Warning:  Undefined variable $pdo in /home/zteypszw/public_html/epidemic/save_patient.php on line 77
+[16-May-2026 16:30:20 UTC] PHP Warning:  Undefined variable $pdo in /home/zteypszw/public_html/epidemic/save_patient.php on line 112
+[16-May-2026 16:30:20 UTC] PHP Fatal error:  Uncaught Error: Call to a member function rollBack() on null in /home/zteypszw/public_html/epidemic/save_patient.php:112
+Stack trace:
+#0 {main}
+  thrown in /home/zteypszw/public_html/epidemic/save_patient.php on line 112
+[16-May-2026 16:31:15 UTC] PHP Warning:  Undefined variable $pdo in /home/zteypszw/public_html/epidemic/save_patient.php on line 77
+[16-May-2026 16:31:15 UTC] PHP Warning:  Undefined variable $pdo in /home/zteypszw/public_html/epidemic/save_patient.php on line 112
+[16-May-2026 16:31:15 UTC] PHP Fatal error:  Uncaught Error: Call to a member function rollBack() on null in /home/zteypszw/public_html/epidemic/save_patient.php:112
+Stack trace:
+#0 {main}
+  thrown in /home/zteypszw/public_html/epidemic/save_patient.php on line 112
+[16-May-2026 16:32:33 UTC] PHP Warning:  Undefined variable $pdo in /home/zteypszw/public_html/epidemic/save_patient.php on line 77
+[16-May-2026 16:32:33 UTC] PHP Warning:  Undefined variable $pdo in /home/zteypszw/public_html/epidemic/save_patient.php on line 112
+[16-May-2026 16:32:33 UTC] PHP Fatal error:  Uncaught Error: Call to a member function rollBack() on null in /home/zteypszw/public_html/epidemic/save_patient.php:112
+Stack trace:
+#0 {main}
+  thrown in /home/zteypszw/public_html/epidemic/save_patient.php on line 112
+[16-May-2026 16:32:43 UTC] PHP Warning:  Undefined variable $pdo in /home/zteypszw/public_html/epidemic/save_patient.php on line 77
+[16-May-2026 16:32:43 UTC] PHP Warning:  Undefined variable $pdo in /home/zteypszw/public_html/epidemic/save_patient.php on line 112
+[16-May-2026 16:32:43 UTC] PHP Fatal error:  Uncaught Error: Call to a member function rollBack() on null in /home/zteypszw/public_html/epidemic/save_patient.php:112
+Stack trace:
+#0 {main}
+  thrown in /home/zteypszw/public_html/epidemic/save_patient.php on line 112
+[20-May-2026 10:33:10 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 10:35:16 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 10:38:48 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 10:39:23 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:02:02 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:02:23 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:02:32 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:02:42 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:02:43 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:02:45 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:02:48 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:02:57 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:02:59 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:03:04 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:03:50 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:05:01 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:07:02 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:07:12 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:07:25 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:07:53 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:08:03 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:08:42 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:08:42 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:08:43 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:08:43 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:08:43 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:08:43 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:08:43 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:08:44 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:08:44 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:08:44 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:09:02 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:09:08 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:09:27 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:09:35 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:09:38 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:09:54 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:10:10 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:11:35 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:13:35 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: The used SELECT statements have a different number of columns in /home/zteypszw/public_html/epidemic/get_all_patients.php:26
+Stack trace:
+#0 /home/zteypszw/public_html/epidemic/get_all_patients.php(26): mysqli->query()
+#1 {main}
+  thrown in /home/zteypszw/public_html/epidemic/get_all_patients.php on line 26
+[20-May-2026 11:40:29 UTC] PHP Warning:  Undefined variable $cols in /home/zteypszw/public_html/epidemic/run_auto_move.php on line 10
+[20-May-2026 11:40:29 UTC] PHP Warning:  Undefined variable $cols in /home/zteypszw/public_html/epidemic/run_auto_move.php on line 11

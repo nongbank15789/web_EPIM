@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="logo.png"> <meta name="theme-color" content="#084cc5">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="config.js"></script>
+  <script src="auth-guard.js"></script>
+  <title>โปรไฟล์</title>
+  
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  >
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial,sans-serif;
+    }
+
+    body{
+            margin: 0;
+            padding-top: 80px;
+            background-color: #f0f2f5; 
+            color: #333;
+            font-family: 'Prompt', sans-serif;
+    }
+
+    .appbar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            margin-bottom: 20px;
+            position: fixed; 
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+    }
+        
+
+    .back-btn {
+            position: absolute;
+            left: 16px;
+            border: none;
+            background: transparent;
+            font-size: 22px;
+            color: #0E47A1;
+            cursor: pointer;
+    }
+
+    .title {
+      color: #0E47A1;
+      font-size: 30px; 
+      font-weight: bold; /* 🟢 ใช้ bold เหมือนหน้าอื่น */
+      text-align: center; /* 🟢 ล็อคให้อยู่ตรงกลาง */
+      margin: 0;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+      padding: 25px;
+      padding-top: 40px; /* 🟢 เพิ่มระยะห่างด้านบน ดันรูปไม่ให้โดน Header ทับ */
+    }
+
+    .avatar-section{
+      display:flex;
+      justify-content:center;
+      margin-bottom:25px;
+    }
+
+    .avatar-wrapper{
+      position:relative;
+    }
+
+    .avatar-bg {
+      background: #d6eeff;
+      width: 152px;  /* กำหนดความกว้างให้ชัดเจน (ขนาดรูป 140 + padding) */
+      height: 152px; /* กำหนดความสูงให้เท่ากับความกว้าง */
+      border-radius: 50%;
+      display: flex;         /* ใช้ flexbox */
+      justify-content: center; /* จัดแนวนอนกึ่งกลาง */
+      align-items: center;     /* จัดแนวตั้งกึ่งกลาง */
+    }
+
+    .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #edf8ff;
+      display: block; /* ป้องกันช่องว่างด้านล่างรูป */
+    }
+
+    .camera-btn{
+      position:absolute;
+      right:5px;
+      bottom:5px;
+      width:40px;
+      height:40px;
+      border:none;
+      border-radius:50%;
+      background:#084dc5;
+      color:#fff;
+      cursor:pointer;
+    }
+
+    .info-group{
+      margin-bottom:16px;
+    }
+
+    .label{
+      font-size:14px;
+      font-weight:600;
+      margin-bottom:8px;
+    }
+
+    .field {
+      background: white; /* 🟢 เปลี่ยนเป็นสีขาวให้เด้งขึ้นมา */
+      border-radius: 15px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05); /* 🟢 ใส่เงาบางๆ ให้ดูลอยขึ้นจากพื้น */
+    }
+
+    .icon{
+      color:#0E47A1;
+      font-size:22px;
+    }
+
+    .value{
+      font-size:15px;
+      word-break:break-word;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- APPBAR -->
+  <div class="appbar">
+    <a href="map" class="back-btn">
+      <i class="fa-solid fa-arrow-left"></i> </a>
+    <div class="title">โปรไฟล์</div>
+  </div>
+
+
+  <!-- CONTENT -->
+  <div class="container">
+
+    <!-- AVATAR -->
+    <div class="avatar-section">
+
+      <div class="avatar-wrapper">
+
+        <div class="avatar-bg">
+
+          <img
+              id="avatarPreview"
+              class="avatar"
+              src="https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff&size=140" 
+              alt="avatar"
+          >
+
+        </div>
+
+        <button
+          class="camera-btn"
+          onclick="pickImage()"
+        >
+          <i class="fa-solid fa-camera"></i>
+        </button>
+
+        <input
+          type="file"
+          id="imageInput"
+          accept="image/*"
+          hidden
+        >
+
+      </div>
+
+    </div>
+
+
+    <!-- NAME -->
+    <div class="info-group">
+
+      <div class="label">
+        ชื่อ
+      </div>
+
+      <div class="field">
+
+        <i class="fa-regular fa-user icon"></i>
+
+        <div
+          class="value"
+          id="fullname"
+        >
+          
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ROLE -->
+    <div class="info-group">
+
+      <div class="label">
+        บทบาท
+      </div>
+
+      <div class="field">
+
+        <i class="fa-regular fa-id-badge icon"></i>
+
+        <div
+          class="value"
+          id="role"
+        >
+          
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- USERNAME -->
+    <div class="info-group">
+
+      <div class="label">
+        ชื่อผู้ใช้
+      </div>
+
+      <div class="field">
+
+        <i class="fa-regular fa-circle-user icon"></i>
+
+        <div
+          class="value"
+          id="username"
+        >
+          
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- EMAIL -->
+    <div class="info-group">
+
+      <div class="label">
+        อีเมล
+      </div>
+
+      <div class="field">
+
+        <i class="fa-regular fa-envelope icon"></i>
+
+        <div
+          class="value"
+          id="email"
+        >
+          
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- PHONE -->
+    <div class="info-group">
+
+      <div class="label">
+        เบอร์โทรศัพท์
+      </div>
+
+      <div class="field">
+
+        <i class="fa-solid fa-phone icon"></i>
+
+        <div
+          class="value"
+          id="phone"
+        >
+          
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- JS -->
+  <script src="profile.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,356 @@
+:root {
+    --primary: #0E47A1;
+    --bg-card: #EAF7FB;
+}
+
+/* ================= แถบด้านบน (Appbar) ================= */
+body {
+    padding-top: 80px;
+            margin: 0;
+            background-color: #f0f2f5; 
+            color: #333;
+            font-family: 'Prompt', sans-serif; 
+}
+
+.appbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: white;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    margin-bottom: 20px;
+    position: fixed; 
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.appbar .title {
+    color: #0E47A1;
+    font-size: 30px; 
+    font-weight: bold;
+    text-align: center;
+    margin: 0;
+}
+
+.appbar .back-btn {
+    position: absolute;
+    left: 16px;
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    color: #0E47A1;
+    cursor: pointer;
+}
+
+.container {
+    padding: 0 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-card {
+    background-color: var(--bg-card);
+    border-radius: 25px;
+    border: 1.5px solid var(--primary);
+    padding: 25px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    font-size: 15px;
+    color: #455A64;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.required { color: red; }
+
+input, select, textarea {
+    padding: 12px 0; /* 🟢 ปรับตรงนี้ให้ซ้าย-ขวาเป็น 0 ข้อความจะได้ชิดขอบ */
+    border: none;
+    border-bottom: 1.5px solid #CFD8DC;
+    background: transparent;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+    width: 100%; /* 🟢 เพิ่มคำสั่งนี้เพื่อบังคับให้เส้นยาวเต็ม 100% */
+    box-sizing: border-box;
+}
+
+input:focus {
+    border-bottom-color: var(--primary);
+}
+
+.row {
+    display: flex;
+    gap: 15px;
+}
+.row .input-group {
+    flex: 1; /* 🟢 บังคับให้กล่องซ้ายและขวา ขยายเต็มพื้นที่ 50/50 เท่ากันเป๊ะๆ */
+    width: 100%;
+}
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-with-icon input { width: 100%; }
+
+.input-with-icon i {
+    position: absolute;
+    right: 10px;
+    color: #607D8B;
+    cursor: pointer;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    margin: 20px 0;
+}
+
+.section-title {
+    color: #37474F;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.coordinate-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.coords-inputs { flex: 1; }
+
+.map-picker-btn {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.map-picker-btn i {
+    font-size: 60px;
+    color: var(--primary);
+}
+
+.btn-text-icon {
+    background: none;
+    border: none;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 10px 0;
+    cursor: pointer;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.delete-btn {
+    color: #f44336;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+textarea {
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    background: white;
+}
+
+.btn-primary-large {
+    width: 100%;
+    margin-top: 25px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+/* ตกแต่งรายการโรคใน Popup (SweetAlert2) */
+.disease-item {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    font-size: 16px;
+    text-align: left;
+    color: #333;
+    transition: background 0.2s;
+}
+
+.disease-item:active, .disease-item:hover {
+    background-color: #f0f8ff;
+    color: var(--primary);
+}
+
+#swal-disease-list {
+    max-height: 250px;
+    overflow-y: auto;
+    border-top: 1px solid #eee;
+    margin-top: 10px;
+}
+/* ==========================================
+   CSS สำหรับ Popup เลือกโรค (เลียนแบบ Flutter)
+   ========================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* พื้นหลังสีดำโปร่งแสง */
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 350px; /* ขนาดความกว้างกำลังดีสำหรับมือถือ */
+    border-radius: 20px; /* มุมโค้งมนเหมือนแอป */
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-title {
+    color: var(--primary); /* สีน้ำเงิน */
+    font-size: 22px;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.modal-search-box {
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.modal-search-box i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary);
+    font-size: 16px;
+}
+
+.modal-search-box input {
+    width: 100%;
+    padding: 12px 12px 12px 42px;
+    border: 1px solid #757575; /* ขอบสีเทาเข้ม */
+    border-radius: 10px; /* ขอบมน */
+    font-size: 16px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.modal-search-box input:focus {
+    border-color: var(--primary);
+    border-width: 2px;
+    padding: 11px 11px 11px 41px; /* ชดเชย border ที่หนาขึ้น */
+}
+
+.modal-list {
+    max-height: 250px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+}
+
+.disease-list-item {
+    padding: 16px 5px;
+    border-bottom: 1px solid #E0E0E0; /* เส้นคั่นบางๆ */
+    font-size: 17px;
+    color: #333;
+    cursor: pointer;
+}
+
+.disease-list-item:last-child {
+    border-bottom: none;
+}
+
+.disease-list-item:active {
+    background-color: #F5F5F5; /* สีตอนกด */
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end; /* ดันปุ่มไปขวาสุด */
+    margin-top: 10px;
+}
+
+.btn-cancel {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 8px 12px;
+}
+/* ==========================================
+   CSS แจ้งเตือน Error (สไตล์ Flutter)
+   ========================================== */
+.error-text {
+    color: #d32f2f; /* สีแดงเดียวกับแอป */
+    font-size: 13px;
+    margin-top: 5px;
+    display: none; /* ซ่อนไว้จนกว่าจะเกิด Error */
+}
+
+/* เมื่อกลุ่ม input ติด Error ให้แสดงเส้นแดงและโชว์ตัวหนังสือ */
+.input-group.has-error input {
+    border-bottom: 2px solid #d32f2f !important;
+}
+
+.input-group.has-error .error-text {
+    display: block;
+}
+/* ==========================================
+   🟢 CSS สำหรับสร้างไอคอนเวกเตอร์มาร์กจุดตัวใหม่ (สวยกว่าเดิม)
+   ========================================== */
+.map-picker-btn {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.2s;
+}
+.map-picker-btn:active {
+    transform: scale(0.9); /* เพิ่มลูกเล่นตอนกดให้ปุ่มยุบลงนิดนึง */
+}
+input::placeholder,
+textarea::placeholder {
+    color: #b0bec5; /* สีเทาอ่อน */
+    font-size: 15px; /* เล็กกว่าตัวหนังสือจริงนิดนึง */
+}
